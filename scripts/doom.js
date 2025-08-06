@@ -1,6 +1,6 @@
 import Module from '../wasm/wasm-doom.js';
 
-const sharewhare = window.location.href + '/shareware.wad';
+const sharewhare = '../shareware.wad';
 console.log(sharewhare);
 let canvas = document.getElementById('canvas');
 canvas.width = 320;
@@ -26,7 +26,7 @@ let module_args = {
 }
 
 
-function validateWadFile(buffer) {
+/*function validateWadFile(buffer) {
     // Check if the file is valid by checking the first 4 bytes of the file
     // if they are not 'IWAD' then the file is not valid
     // If the buffer is empty or the file is not a valid WAD file
@@ -39,7 +39,29 @@ function validateWadFile(buffer) {
         return false;
     }
     return true;
+}*/
+function validateWadFile(buffer) {
+    if (!(buffer instanceof Uint8Array)) {
+        console.error('Invalid type: not a Uint8Array');
+        return false;
+    }
+
+    if (buffer.length < 4) {
+        console.error('Buffer too short');
+        return false;
+    }
+
+    const header = new TextDecoder().decode(buffer.slice(0, 4));
+    console.log("WAD Header:", header); // Optional log
+
+    if (header !== 'IWAD') {
+        console.error('Invalid WAD header:', header);
+        return false;
+    }
+
+    return true;
 }
+
 
 const doom = await Module(module_args);
 const btnFileUpload = document.getElementById('wad-upload');
