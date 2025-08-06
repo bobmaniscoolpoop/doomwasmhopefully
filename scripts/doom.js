@@ -1,6 +1,6 @@
 import Module from '../wasm/wasm-doom.js';
 
-const sharewhare = '../shareware.wad';
+const sharewhare = './shareware.wad';
 console.log(sharewhare);
 let canvas = document.getElementById('canvas');
 canvas.width = 320;
